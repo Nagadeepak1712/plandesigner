@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naveen & Hari Design - Smart Plan Generator</title>
+    <meta name="description"
+        content="Naveen and Hari Design provides professional 2D floor plans instantly based on your plot size and requirements.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">�️</span>
+                <h1>Naveen & Hari Design</h1>
+            </div>
+            <p class="tagline">The Benchmark of Royal Architecture</p>
+        </header>
+
+        <main>
+            <section class="controls-panel">
+                <div class="card">
+                    <h2>✨ Project Scope</h2>
+                    <form id="planForm">
+                        <div class="input-group">
+                            <label for="plotSize">Exclusive Plot Size (sq. ft.)</label>
+                            <input type="number" id="plotSize" placeholder="Min. 500 sq. ft." required min="100"
+                                max="10000">
+                        </div>
+
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="constructionType">Establishment Type</label>
+                                <select id="constructionType">
+                                    <option value="residential" selected>Royal Residence</option>
+                                    <option value="commercial">Business Plaza</option>
+                                    <option value="villa">Imperial Villa</option>
+                                    <option value="apartment">Luxury Suite</option>
+                                    <option value="warehouse">Elite Warehouse</option>
+                                    <option value="hospital">Medical Center</option>
+                                    <option value="it-company">Tech Hub</option>
+                                    <option value="supermarket">Retail Grand</option>
+                                    <option value="custom">Custom Concept</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="facing">Celestial Orientation</label>
+                                <select id="facing">
+                                    <option value="North">North</option>
+                                    <option value="East">East</option>
+                                    <option value="South">South</option>
+                                    <option value="West">West</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group" id="customTypeGroup" style="display: none;">
+                            <label for="customTypeName">Specify Domain Type</label>
+                            <input type="text" id="customTypeName" placeholder="e.g. Palace, Studio">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="roomCount" id="roomLabel">Number of Primary Chambers</label>
+                            <div class="number-stepper">
+                                <button type="button" id="decrementRooms">−</button>
+                                <input type="number" id="roomCount" value="2" min="1" max="20">
+                                <button type="button" id="incrementRooms">+</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Integrated Amenities</label>
+                            <div class="toggle-container">
+                                <div class="toggle-item">
+                                    <input type="checkbox" id="includeKitchen" checked>
+                                    <label for="includeKitchen" id="labelKitchen">Culinary Suite</label>
+                                </div>
+                                <div class="toggle-item">
+                                    <input type="checkbox" id="includeHall" checked>
+                                    <label for="includeHall" id="labelHall">Grand Assembly Hall</label>
+                                </div>
+                                <div class="toggle-item">
+                                    <input type="checkbox" id="includeExtra" checked>
+                                    <label for="includeExtra" id="labelExtra">Private Amenity Zone</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-btn" id="generateBtn">Begin Visualization</button>
+                    </form>
+                </div>
+
+                <div class="card suggestions-card">
+                    <h2>📜 Spatial Wisdom</h2>
+                    <div id="suggestionsList" class="suggestions-list">
+                        <p class="placeholder-text">Awaiting your spatial specifications...</p>
+                    </div>
+                </div>
+
+                <div class="card analysis-card">
+                    <h2>💎 Capital Valuation</h2>
+                    <div id="projectAnalysis" class="analysis-content">
+                        <div class="analysis-stat">
+                            <span>Imperial Investment:</span>
+                            <strong id="estBudget">--</strong>
+                        </div>
+                        <div class="analysis-stat">
+                            <span>Crafting Timeline:</span>
+                            <strong id="estDuration">--</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="display-panel">
+                <div class="canvas-header">
+                    <div class="status-badge" id="planStatus">Drafting Phase</div>
+                    <button class="secondary-btn" id="downloadBtn" disabled>
+                        <span>📥</span> Export Blueprint
+                    </button>
+                </div>
+
+                <div class="canvas-wrapper" id="planExportArea">
+                    <div id="planCanvas" class="plan-canvas">
+                        <div class="empty-state">
+                            <div class="architect-drawing"></div>
+                            <p>Select your plot parameters to visualize<br>your grand architectural masterpiece.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Naveen & Hari Design | Est. 2024</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
